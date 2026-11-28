@@ -1,0 +1,15 @@
+services:
+  agent:
+    build: .
+    env_file: .env
+    ports: ["3000:3000"]
+    volumes: ["agent-data:/data"]
+    restart: unless-stopped
+  # Optional local LLM (set LLM_PROVIDER=ollama and OLLAMA_HOST=http://ollama:11434)
+  ollama:
+    image: ollama/ollama
+    profiles: ["local-llm"]
+    volumes: ["ollama:/root/.ollama"]
+volumes:
+  agent-data:
+  ollama:
